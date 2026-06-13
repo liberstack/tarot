@@ -1,4 +1,15 @@
-const DECK = await fetch('./js/deck.json').then(r => r.json());
+async function loadDeck() {
+  try {
+    const r = await fetch(new URL('./deck.json', import.meta.url));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (err) {
+    console.error('Falha ao carregar o baralho:', err);
+    return [];
+  }
+}
+
+export const DECK = await loadDeck();
 
 export default DECK;
 
@@ -20,9 +31,7 @@ export function dailyCard() {
   return {
     type: 'daily',
     label: 'Carta do Dia',
-    cards: [
-      { ...card, position: 'A mensagem do dia' }
-    ]
+    cards: [{ ...card, position: 'A mensagem do dia' }]
   };
 }
 
@@ -42,15 +51,9 @@ export function threeCards() {
 export function celticCross() {
   const drawn = drawCards(10);
   const positions = [
-    'Situação atual',
-    'O que cruza / desafia',
-    'Fundação / base',
-    'Passado recente',
-    'Potencial / o que pode ser',
-    'Futuro próximo',
-    'Sua perspectiva',
-    'Influências externas',
-    'Esperanças e medos',
+    'Situação atual', 'O que cruza / desafia', 'Fundação / base',
+    'Passado recente', 'Potencial / o que pode ser', 'Futuro próximo',
+    'Sua perspectiva', 'Influências externas', 'Esperanças e medos',
     'Resultado final'
   ];
   return {

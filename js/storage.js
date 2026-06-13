@@ -1,7 +1,12 @@
 const KEY_DAILY = 'tarot_daily';
 const KEY_HISTORY = 'tarot_history';
-const KEY_THREE = 'tarot_three';
-const KEY_CELTIC = 'tarot_celtic';
+
+function isValidReading(reading) {
+  return !!reading
+    && Array.isArray(reading.cards)
+    && reading.cards.length > 0
+    && reading.cards.every(c => c && c.id !== undefined && c.name);
+}
 
 export function saveDailyCard(reading) {
   const entry = {
@@ -16,6 +21,7 @@ export function loadDailyCard() {
   if (!raw) return null;
   const entry = JSON.parse(raw);
   if (entry.date !== new Date().toDateString()) return null;
+  if (!isValidReading(entry.reading)) return null;
   return entry.reading;
 }
 
@@ -31,6 +37,7 @@ export function loadDaily(key) {
   if (!raw) return null;
   const entry = JSON.parse(raw);
   if (entry.date !== new Date().toDateString()) return null;
+  if (!isValidReading(entry.reading)) return null;
   return entry.reading;
 }
 

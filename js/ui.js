@@ -57,9 +57,11 @@ function createCardElement(card, index) {
   return wrapper;
 }
 
-function openModal(card) {
+function openModal(card, positionLabel) {
   const existing = document.getElementById('card-modal');
   if (existing) existing.remove();
+
+  const label = positionLabel ?? card.position;
 
   const modal = document.createElement('div');
   modal.id = 'card-modal';
@@ -72,7 +74,7 @@ function openModal(card) {
         <div class="card-img-fallback">${card.id.toString().padStart(2,'0')}</div>
       </div>
       <div class="modal-content">
-        <p class="modal-position">${card.position}</p>
+        <p class="modal-position">${label}</p>
         <h2 class="modal-name">${card.name}</h2>
         <p class="modal-keywords">${card.keywords}</p>
         <div class="modal-divider"></div>
@@ -121,7 +123,7 @@ export function clearReading() {
 }
 
 export function renderAllCards() {
-  import('./spreads.js').then(({ default: DECK }) => {
+  import('./spreads.js').then(({ DECK }) => {
     const container = document.getElementById('reading-area');
     container.innerHTML = '';
 
@@ -157,49 +159,10 @@ export function renderAllCards() {
         </div>
       `;
 
-      wrapper.addEventListener('click', () => openAllCardsModal(card));
+      wrapper.addEventListener('click', () => openModal(card, `Arcano Maior · ${card.id.toString().padStart(2,'0')}`));
       grid.appendChild(wrapper);
     });
 
     container.classList.add('visible');
-  });
-}
-
-function openAllCardsModal(card) {
-  const existing = document.getElementById('card-modal');
-  if (existing) existing.remove();
-
-  const modal = document.createElement('div');
-  modal.id = 'card-modal';
-  modal.className = 'modal-overlay';
-  modal.innerHTML = `
-    <div class="modal-box">
-      <button class="modal-close" aria-label="Fechar">✕</button>
-      <div class="modal-img-wrap">
-        <img src="${card.img}" alt="${card.name}" onerror="this.parentNode.classList.add('no-img')">
-        <div class="card-img-fallback">${card.id.toString().padStart(2,'0')}</div>
-      </div>
-      <div class="modal-content">
-        <p class="modal-position">Arcano Maior · ${card.id.toString().padStart(2,'0')}</p>
-        <h2 class="modal-name">${card.name}</h2>
-        <p class="modal-keywords">${card.keywords}</p>
-        <div class="modal-divider"></div>
-        <p class="modal-meaning">${card.meaning}</p>
-        <p class="modal-reversed"><span class="reversed-label">Invertida</span> ${card.meaning_reversed}</p>
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(modal);
-  requestAnimationFrame(() => modal.classList.add('visible'));
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal(modal);
-  });
-
-  modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
-
-  document.addEventListener('keydown', function onKey(e) {
-    if (e.key === 'Escape') { closeModal(modal); document.removeEventListener('keydown', onKey); }
   });
 }

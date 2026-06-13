@@ -1,5 +1,5 @@
 import { dailyCard, threeCards, celticCross } from './spreads.js';
-import { saveDailyCard, loadDailyCard, saveDaily, loadDaily, saveReading } from './storage.js';
+import { saveDailyCard, loadDailyCard, saveDaily, loadDaily } from './storage.js';
 import { renderReading, renderAllCards, setLoading, setActiveButton, clearReading } from './ui.js';
 
 const spreads = {
