@@ -1,0 +1,148 @@
+/* ══════════════════════════════════════════
+   THEME — botão de troca + tema light
+   Carregar DEPOIS do style.css
+   ══════════════════════════════════════════ */
+
+/* ── Botão de troca ── */
+
+.theme-toggle {
+     position: fixed;
+     top: 18px;
+     right: 18px;
+     z-index: 1100;
+     width: 44px;
+     height: 44px;
+     border-radius: 50%;
+     border: 1px solid var(--border);
+     background: var(--bg2);
+     color: var(--gold);
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+     border-color: var(--gold);
+     color: var(--gold-light);
+     transform: rotate(18deg);
+}
+
+.theme-toggle:focus-visible {
+     outline: 2px solid var(--gold);
+     outline-offset: 3px;
+}
+
+.theme-toggle svg {
+     width: 20px;
+     height: 20px;
+     fill: none;
+     stroke: currentColor;
+     stroke-width: 1.6;
+     stroke-linecap: round;
+     stroke-linejoin: round;
+}
+
+/* dark: mostra o sol (ação = ir pro light) · light: mostra a lua */
+.theme-toggle .icon-moon {
+     display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+     display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+     display: block;
+}
+
+/* transição suave só durante a troca */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+     transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease !important;
+}
+
+@media (max-width: 480px) {
+     .theme-toggle {
+          top: 12px;
+          right: 12px;
+          width: 40px;
+          height: 40px;
+     }
+}
+
+/* ══════════════════════════════════════════
+   TEMA LIGHT
+   ══════════════════════════════════════════ */
+
+[data-theme="light"] {
+     color-scheme: light;
+
+     --bg: #f6f0e4;
+     --bg2: #fffaf0;
+     --bg3: #ebe2d0;
+     --border: rgba(120, 90, 40, 0.22);
+     --border-hover: rgba(120, 90, 40, 0.5);
+     --gold: #8a6a2f;
+     --gold-light: #6e5222;
+     --gold-dim: rgba(138, 106, 47, 0.5);
+     --text: #2a2433;
+     --text-muted: #6b5f4e;
+     --text-dim: #8a7f6c;
+     --accent: #6a4a99;
+     --accent-light: #5b3f8a;
+}
+
+/* fundo com brilho (body::before) */
+[data-theme="light"] body::before {
+     background:
+          radial-gradient(ellipse 60% 40% at 50% 0%, rgba(123, 94, 167, 0.12) 0%, transparent 70%),
+          radial-gradient(ellipse 40% 60% at 80% 80%, rgba(201, 169, 110, 0.22) 0%, transparent 60%);
+}
+
+/* botões de leitura */
+[data-theme="light"] .spread-btn::before {
+     background: linear-gradient(135deg, rgba(138, 106, 47, 0.1), transparent);
+}
+
+[data-theme="light"] .spread-btn.active {
+     background: rgba(138, 106, 47, 0.1);
+}
+
+[data-theme="light"] .spread-btn--all {
+     border-color: rgba(106, 74, 153, 0.35);
+}
+
+[data-theme="light"] .spread-btn--all .btn-sub {
+     color: rgba(106, 74, 153, 0.7);
+}
+
+[data-theme="light"] .spread-btn--all.active {
+     background: rgba(106, 74, 153, 0.1);
+}
+
+[data-theme="light"] .spread-btn--all.active .btn-sub {
+     color: rgba(91, 63, 138, 0.85);
+}
+
+/* verso da carta */
+[data-theme="light"] .card-back-design {
+     background: repeating-linear-gradient(45deg,
+               transparent,
+               transparent 8px,
+               rgba(138, 106, 47, 0.07) 8px,
+               rgba(138, 106, 47, 0.07) 9px);
+}
+
+/* modal */
+[data-theme="light"] .modal-overlay {
+     background: rgba(42, 36, 51, 0.55);
+}
+
+/* footer: o <p> tem color inline (whitesmoke), precisa de !important */
+[data-theme="light"] footer p {
+     color: var(--text-muted) !important;
+}
